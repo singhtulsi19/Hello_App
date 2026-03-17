@@ -1,14 +1,15 @@
 /**
- * HelloApp – UC6 – Display "Hello" with Multiple Command-Line Arguments using
- * substring to Remove Trailing Delimiter
+ * HelloApp – UC7 – A simple Java application that greets multiple users by name
+ * if provided as command-line arguments using the String.join() method, or defaults
+ * to greeting "World" if no names
  *
- * UC 6: Display "Hello" with Multiple Command-Line Arguments using substring to
- * Remove Trailing Delimiter – The application should accept multiple names as
- * command-line arguments and display a personalized greeting for each user using
- * substring to remove the trailing delimiter.
- *
+ * UC 7: Display "Hello" with Multiple Command-Line Arguments using String.join() Method
+ * or Default Message – The application should accept multiple names as command-line
+ * arguments and display a personalized greeting for each user using the String.join()
+ * method. If no names are provided, it should display "Hello, World!".
  * Usage: java HelloApp [name1] [name2] ... [nameN]
- * - If names are provided, it will display "Hello, [Name1], [Name2], ...!" to the console.
+ * - If names are provided, it will display "Hello, [Name1], [Name2], ...!" to the
+ *   console.
  * - If no names are provided, it will display "Hello, World!"
  *
  * @author Tulsi
@@ -16,50 +17,44 @@
  * @since UC1
  */
 
-// Key Concepts for HelloApp UC6:
-// 1. Enhanced For Loop: A simplified syntax for iterating over arrays or collections
-//    without needing an index variable.
-// 2. StringBuilder: A mutable sequence of characters used for efficient string
-//    concatenation.
-// 3. String Manipulation: Using methods like `substring()` to modify strings after
-//    construction.
-// 4. Trailing Character Removal: Techniques to remove unwanted characters (like a
-//    comma and space) from the end of a string after building it.
-// 5. String Length: Understanding how to use the `length()` method to determine
-//    the size of a string and manipulate it accordingly.
+/**
+ // Key Concepts for HelloApp UC 4C:
+ // 1. String.join() Method: A built-in method to concatenate strings with a delimiter
+ // 2. Command-line Arguments: Accessing user input via args[] parameter
+ // 3. Conditional Statements: Using if to check conditions
+ // 4. Boolean Logic: Using logical conditions to control flow
+ // 5. Array Length: Checking the number of command-line arguments
+ // 6. Code Simplification: Reducing code complexity by leveraging built-in methods
+ // 7. Readability and Maintainability: Writing cleaner code with fewer lines and less
+ //    manual string manipulation
 
-// Sample Code for HelloApp UC6:
-// StringBuilder nameBuilder = new StringBuilder();
-// for (String name : args) {
-//     nameBuilder.append(name).append(", ");
-// }
-// if (nameBuilder.length() > 0) {
-//     name = nameBuilder.substring(0, nameBuilder.length() - 2); // Remove the last ", "
-// }
-
-public class HelloApp {
+ // Sample Code for HelloApp UC 4C:
+ // String names = "World";
+ // if (args.length > 0) {
+ //     names = String.join(", ", args);
+ // }
+ */
+ public class HelloApp {
 
     public static void main(String[] args) {
 
-        // If no command-line arguments are provided
+        // Check if names are provided
         if (args.length == 0) {
             System.out.println("Hello, World!");
-        } else {
-
-            // Use StringBuilder to build names list
-            StringBuilder names = new StringBuilder();
-
-            // Enhanced for loop to append names
-            for (String name : args) {
-                names.append(name).append(", ");
-            }
-
-            // Remove trailing comma and space using substring
-            String result = names.toString();
-            result = result.substring(0, result.length() - 2);
-
-            // Print final greeting
-            System.out.println("Hello, " + result + "!");
+            return;
         }
+
+        // Using String to concatenate names
+        String nameList = "";
+
+        for (int i = 0; i < args.length; i++) {
+            nameList = nameList + args[i] + ", ";
+        }
+
+        // Remove the last ", "
+        nameList = nameList.substring(0, nameList.length() - 2);
+
+        // Display the greeting
+        System.out.println("Hello, " + nameList);
     }
 }
